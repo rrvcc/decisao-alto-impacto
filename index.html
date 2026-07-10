@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decisão de Alto Impacto — Consultoria em Processos Decisórios</title>
+<meta name="description" content="Consultoria em processos decisórios para gestores e altos executivos. Vieses cognitivos, heurísticas e arquitetura de decisão com rigor científico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14181f;
+    --ink-2: #1b212b;
+    --ink-3: #232b38;
+    --ivory: #f4f1ea;
+    --ivory-dim: #b8b4a9;
+    --bronze: #c8a24a;
+    --bronze-soft: #e0c47f;
+    --line: rgba(244, 241, 234, 0.12);
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ink);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(20, 24, 31, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .brand {
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+    letter-spacing: 0.04em; color: var(--ivory); text-decoration: none;
+  }
+  .brand span { color: var(--bronze); }
+  nav.links { display: flex; gap: 28px; }
+  nav.links a {
+    color: var(--ivory-dim); text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
+  }
+  nav.links a:hover { color: var(--bronze-soft); }
+  @media (max-width: 720px) { nav.links { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 110px 0 90px;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 600px 420px at 82% 18%, rgba(200, 162, 74, 0.13), transparent 65%),
+      radial-gradient(ellipse 500px 400px at 8% 85%, rgba(200, 162, 74, 0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--bronze);
+    border: 1px solid rgba(200, 162, 74, 0.35); border-radius: 999px;
+    padding: 7px 18px; margin-bottom: 34px;
+  }
+  h1 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.16; letter-spacing: -0.01em; max-width: 820px;
+  }
+  h1 em { font-style: italic; color: var(--bronze-soft); }
+  .hero p.lead {
+    margin-top: 28px; max-width: 620px; font-size: 1.12rem;
+    color: var(--ivory-dim);
+  }
+  .cta-row { margin-top: 42px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600;
+    font-size: 0.95rem; padding: 15px 32px; border-radius: 6px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary {
+    background: var(--bronze); color: var(--ink);
+    box-shadow: 0 4px 24px rgba(200, 162, 74, 0.25);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200, 162, 74, 0.35); }
+  .btn-ghost {
+    color: var(--ivory); border: 1px solid var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--bronze); color: var(--bronze-soft); }
+
+  /* ---------- bias strip ---------- */
+  .bias-strip {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 22px 0; overflow: hidden; background: var(--ink-2);
+  }
+  .bias-track {
+    display: flex; gap: 48px; white-space: nowrap; width: max-content;
+    animation: slide 38s linear infinite;
+  }
+  .bias-track span {
+    font-family: var(--serif); font-style: italic; font-size: 1rem;
+    color: var(--ivory-dim);
+  }
+  .bias-track span::after { content: "·"; color: var(--bronze); margin-left: 48px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0; }
+  .kicker {
+    font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--bronze); margin-bottom: 18px;
+  }
+  h2 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.22;
+    max-width: 680px; letter-spacing: -0.01em;
+  }
+  .section-lead { margin-top: 20px; max-width: 640px; color: var(--ivory-dim); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--ink-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 34px 30px; transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: rgba(200, 162, 74, 0.4); transform: translateY(-3px); }
+  .card .num {
+    font-family: var(--serif); font-size: 0.95rem; color: var(--bronze);
+    margin-bottom: 16px; display: block; letter-spacing: 0.08em;
+  }
+  .card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; margin-bottom: 12px; }
+  .card p { font-size: 0.95rem; color: var(--ivory-dim); }
+
+  /* ---------- problema ---------- */
+  #problema { background: var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  #problema .card { background: var(--ink); }
+  .quote-block {
+    margin-top: 64px; padding: 38px 42px; border-left: 3px solid var(--bronze);
+    background: rgba(200, 162, 74, 0.05); border-radius: 0 10px 10px 0;
+  }
+  .quote-block p {
+    font-family: var(--serif); font-style: italic; font-size: 1.25rem;
+    line-height: 1.5; max-width: 720px;
+  }
+
+  /* ---------- para quem ---------- */
+  .audience { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 56px; }
+  @media (max-width: 860px) { .audience { grid-template-columns: 1fr; } }
+  .audience .item { border-top: 1px solid var(--bronze); padding-top: 22px; }
+  .audience h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
+  .audience p { font-size: 0.93rem; color: var(--ivory-dim); }
+
+  /* ---------- credenciais ---------- */
+  #credenciais { background: var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cred-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; margin-top: 12px; }
+  @media (max-width: 860px) { .cred-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .cred-list { list-style: none; display: grid; gap: 0; }
+  .cred-list li {
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+    display: flex; gap: 18px; align-items: baseline;
+  }
+  .cred-list li:first-child { border-top: 1px solid var(--line); }
+  .cred-list .marker { color: var(--bronze); font-family: var(--serif); font-size: 1.1rem; }
+  .cred-list strong { display: block; font-weight: 600; margin-bottom: 3px; }
+  .cred-list span.desc { font-size: 0.9rem; color: var(--ivory-dim); }
+
+  /* ---------- cta final ---------- */
+  #contato { text-align: center; padding: 120px 0; position: relative; overflow: hidden; }
+  #contato::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 560px 360px at 50% 100%, rgba(200, 162, 74, 0.1), transparent 65%);
+    pointer-events: none;
+  }
+  #contato h2 { margin: 0 auto; }
+  #contato .section-lead { margin-left: auto; margin-right: auto; }
+  #contato .cta-row { justify-content: center; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 30px 0;
+    font-size: 0.82rem; color: var(--ivory-dim);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">DECISÃO <span>DE ALTO IMPACTO</span></a>
+    <nav class="links">
+      <a href="#problema">O problema</a>
+      <a href="#metodo">Método</a>
+      <a href="#paraquem">Para quem</a>
+      <a href="#credenciais">Credenciais</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Consultoria em processos decisórios</span>
+    <h1>As decisões mais caras da sua empresa não falham por falta de dados. Falham pelo <em>modo como são tomadas</em>.</h1>
+    <p class="lead">Vieses cognitivos, heurísticas e arquitetura de decisão — ciência comportamental aplicada, com rigor acadêmico, à mesa onde as escolhas críticas acontecem.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contato">Agendar uma conversa</a>
+      <a class="btn btn-ghost" href="#metodo">Conhecer o método</a>
+    </div>
+  </div>
+</div>
+
+<div class="bias-strip" aria-hidden="true">
+  <div class="bias-track">
+    <span>Excesso de confiança</span><span>Ancoragem</span><span>Custo afundado</span><span>Viés de confirmação</span><span>Pensamento de grupo</span><span>Aversão à perda</span><span>Disponibilidade</span><span>Otimismo de planejamento</span>
+    <span>Excesso de confiança</span><span>Ancoragem</span><span>Custo afundado</span><span>Viés de confirmação</span><span>Pensamento de grupo</span><span>Aversão à perda</span><span>Disponibilidade</span><span>Otimismo de planejamento</span>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <p class="kicker">O problema</p>
+    <h2>Executivos experientes tomam decisões ruins todos os dias — e raramente pelo motivo que imaginam.</h2>
+    <p class="section-lead">A mente humana usa atalhos. Em contextos de pressão, ambiguidade e alta consequência — exatamente o terreno da alta gestão — esses atalhos viram armadilhas sistemáticas e previsíveis.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">I</span>
+        <h3>Vieses invisíveis</h3>
+        <p>Ancoragem em projeções iniciais, apego ao custo afundado, confiança excessiva no próprio julgamento. Ninguém se percebe enviesado — e é justamente por isso que o viés funciona.</p>
+      </div>
+      <div class="card">
+        <span class="num">II</span>
+        <h3>Processos que amplificam o erro</h3>
+        <p>Comitês que convergem cedo demais, reuniões onde a hierarquia cala o dissenso, decisões estratégicas tomadas sem método explícito. O grupo pode errar mais do que o indivíduo.</p>
+      </div>
+      <div class="card">
+        <span class="num">III</span>
+        <h3>Resultado confundido com qualidade</h3>
+        <p>Avaliar decisões só pelo desfecho premia a sorte e pune o bom processo. Sem separar as duas coisas, a organização não aprende — repete.</p>
+      </div>
+    </div>
+    <div class="quote-block">
+      <p>Não se elimina um viés com boa vontade. Elimina-se com processo: estrutura, contraditório deliberado e heurísticas calibradas para o contexto de quem decide.</p>
+    </div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap">
+    <p class="kicker">O método</p>
+    <h2>Da auditoria do modo de decidir à cultura decisória da organização.</h2>
+    <p class="section-lead">Intervenção em três camadas, sempre partindo de decisões reais — não de teoria abstrata.</p>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>Diagnóstico decisório</h3>
+        <p>Auditoria de decisões críticas recentes e em curso: onde os vieses atuam, como a informação circula, quem influencia o quê. Um retrato honesto do modo de decidir da liderança.</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>Arquitetura de decisão</h3>
+        <p>Desenho de processos, rituais e salvaguardas: critérios explícitos, advogado do diabo institucional, pre-mortem, checklists de decisão e heurísticas calibradas para o seu contexto.</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>Cultura e capacitação</h3>
+        <p>Formação de executivos, comitês e conselhos para sustentar a mudança: julgamento probabilístico, qualidade de processo versus resultado, dissenso produtivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paraquem">
+  <div class="wrap">
+    <p class="kicker">Para quem</p>
+    <h2>Feito para quem carrega decisões que não podem ser desfeitas.</h2>
+    <div class="audience">
+      <div class="item">
+        <h3>C-level e diretoria</h3>
+        <p>Advisory individual e confidencial para decisões de alta consequência: M&amp;A, investimentos, reestruturações, sucessão, apostas estratégicas.</p>
+      </div>
+      <div class="item">
+        <h3>Conselhos e comitês</h3>
+        <p>Intervenção no colegiado: dinâmica de deliberação, contraditório estruturado, governança do processo decisório.</p>
+      </div>
+      <div class="item">
+        <h3>Lideranças em ascensão</h3>
+        <p>Programas e workshops para formar a próxima geração de decisores — antes que os maus hábitos decisórios se cristalizem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credenciais">
+  <div class="wrap">
+    <div class="cred-grid">
+      <div>
+        <p class="kicker">Quem conduz</p>
+        <h2>Rigor científico. Vocabulário executivo.</h2>
+        <p class="section-lead">Uma trajetória rara: a formação clínica de quem entende como a mente humana realmente funciona, a profundidade acadêmica de quem pesquisa gestão no mais alto nível, e a experiência de pesquisa em decisão no ambiente onde errar custa vidas — a medicina.</p>
+      </div>
+      <ul class="cred-list">
+        <li>
+          <span class="marker">✦</span>
+          <div>
+            <strong>Psicóloga</strong>
+            <span class="desc">Formação de base em comportamento humano, julgamento e cognição.</span>
+          </div>
+        </li>
+        <li>
+          <span class="marker">✦</span>
+          <div>
+            <strong>Mestre e Doutora em Administração de Empresas</strong>
+            <span class="desc">Pesquisa acadêmica em gestão e processos organizacionais de decisão.</span>
+          </div>
+        </li>
+        <li>
+          <span class="marker">✦</span>
+          <div>
+            <strong>Pós-doutorado — Harvard (Medicina)</strong>
+            <span class="desc">Pesquisa em decisão no contexto médico: o laboratório mais exigente do mundo para julgamento sob incerteza.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <p class="kicker">Próximo passo</p>
+    <h2>Toda decisão importante merece um processo à altura.</h2>
+    <p class="section-lead">Uma conversa inicial, sem compromisso, para entender as decisões que estão na sua mesa hoje.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:contato@decisaodealtoimpacto.com.br?subject=Quero%20agendar%20uma%20conversa">Agendar uma conversa</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Decisão de Alto Impacto</span>
+    <span>Página conceitual — em desenvolvimento</span>
+  </div>
+</footer>
+
+</body>
+</html>
